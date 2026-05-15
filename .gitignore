@@ -1,0 +1,41 @@
+# --- Python ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.python-version
+.ipynb_checkpoints/
+
+# --- Environment & Secrets ---
+# Crucial: Protects your Evolution API and Postgres credentials
+.env
+.env.local
+.env.secret
+
+# --- PostgreSQL / Database ---
+# Ignore SQL dumps (backups) which often contain sensitive lead data
+*.sql
+*.sql.gz
+*.dump
+
+# If you use a local postgres data folder (rare but possible in Docker)
+pgdata/
+
+# --- Project Specific ---
+# Ignore your source lead lists
+*.csv
+*.xlsx
+*.json
+
+# --- Logs & Performance ---
+*.log
+# If you use LangGraph's local sqlite checkpointer for testing
+*.sqlite
+*.sqlite3
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

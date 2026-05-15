@@ -1,0 +1,9 @@
+langsmith
+langgraph
+langchain
+langchain-ollama
+langchain-core
+psycopg2-binary
+requests
+python-dotenv
+pandas
