@@ -24,7 +24,8 @@ def scanner_node(state):
             SELECT id, name, phone_number 
             FROM portfolio_companies 
             WHERE status = 'Inactive' 
-            AND (last_contact_date <= NOW() - INTERVAL '30 days')
+            AND (last_contact_date IS NULL OR last_contact_date <= NOW() - INTERVAL '30 days')
+            ORDER BY id ASC  -- <--- THIS IS THE CRITICAL LINE
             LIMIT 1;
         """
         

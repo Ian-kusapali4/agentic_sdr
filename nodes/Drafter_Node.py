@@ -1,13 +1,13 @@
-from langchain_ollama import ChatOllama
 from langchain_core.messages import HumanMessage, SystemMessage
+from core.model_factory import get_llm
 
 def drafter_node(state):
-    # Skip if previous nodes failed or found nothing
+    llm = get_llm()
     if state["status"] in ["empty", "extraction_error", "error"]:
         return state
 
     # Initialize the local brain
-    llm = ChatOllama(model="gemma3:12b-cloud", temperature=0.7)
+    
     global_link = "https://outlook.office365.com/book/your-company-link/"
     
     system_prompt = (
